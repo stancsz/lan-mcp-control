@@ -1,0 +1,8 @@
+{
+  "allowedHosts": [],
+  "allowedOrigins": [],
+  "upstreams": [
+    {"name":"desktop","command":"uvx","args":["macos-mcp","serve"]},
+    {"name":"chrome","command":"npx","args":["-y","chrome-devtools-mcp@latest","--no-usage-statistics"]}
+  ]
+}
