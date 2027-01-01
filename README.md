@@ -1,6 +1,16 @@
 # LAN MCP Control
 
-A local Streamable HTTP MCP gateway for desktop control, Chrome DevTools and terminal commands. It starts the configured stdio MCP servers as child processes and exposes their tools with prefixes (`desktop__`, `chrome__`). The built-in tools are `terminal_run` and `gateway_status`.
+**English** | [简体中文](README.zh-CN.md) · [Setup](#setup) · [Access control](#access-control) · [Verification](#verification)
+
+**Give your MCP client one connection to your desktop, Chrome and terminal.**
+
+Use the same client to inspect a page in Chrome, check a desktop window and run a project test. LAN MCP Control starts the configured adapters and groups their tools behind one Streamable HTTP endpoint.
+
+> **Before starting:** The default listener accepts unauthenticated requests on all interfaces. Anyone who can reach it can run commands as you. For a local trial, set `HOST=127.0.0.1` first. Read [access control](#access-control) before allowing network access.
+
+## How it works
+
+The gateway runs stdio MCP servers as child processes and exposes their tools with prefixes (`desktop__`, `chrome__`). The built-in tools are `terminal_run` and `gateway_status`.
 
 ## Setup
 
@@ -70,3 +80,7 @@ npm test
 ```
 
 The integration test starts a temporary loopback gateway with a fixture stdio server. It checks initialization, tool listing and forwarding, terminal execution, output and timeout limits, and rejection of invalid bearer tokens, origins and hosts. It does not exercise actual desktop permissions, Chrome, or a second LAN machine. Verify those on the target OS by calling `gateway_status`, listing tools and trying a harmless desktop or browser action.
+
+## Collaborate
+
+[Report an adapter issue](https://github.com/stancsz/lan-mcp-control/issues/new?labels=adapters) with the OS, MCP client, adapter version and a harmless action that failed. [Share a compatibility check](https://github.com/stancsz/lan-mcp-control/issues/new?labels=compatibility) with the tools you could list and use. Omit tokens, addresses and private screen contents.
